@@ -2,9 +2,19 @@
 
 Projeto da disciplina **Desenvolvimento Web** do **CEUB**: o brechó online **desaPego**.
 
+> **Versão definitiva:** o código apresentado na disciplina está no repositório do grupo,
+> [mariaclarapma/Desa-Pego](https://github.com/mariaclarapma/Desa-Pego), e no ar em
+> **https://desapego.onrender.com**. Lá estão os três serviços (contas em NestJS, catálogo e pedidos
+> em Express), o PostgreSQL e o Supabase Storage, o pacote compartilhado `core`, os anúncios com
+> simulador de ganhos, os testes e a CI.
+>
+> Este repositório guarda o **Documento de Arquitetura de Sistema Web** da disciplina e o
+> protótipo inicial do site, que ficou para trás em relação ao projeto do grupo. O código daqui não
+> recebe mais atualizações: para rodar ou avaliar o desaPego, use o repositório do grupo.
+
 O desaPego é o projeto do nosso grupo e também é usado em outra disciplina. O repositório do
 grupo, com requisitos, diagramas UML e issues, é o
-[mariaclarapma/Desa-Pego](https://github.com/mariaclarapma/Desa-Pego). Aqui fica só a parte de
+[mariaclarapma/Desa-Pego](https://github.com/mariaclarapma/Desa-Pego). Aqui fica a parte de
 Desenvolvimento Web:
 
 | Pasta | O que tem |
@@ -13,7 +23,10 @@ Desenvolvimento Web:
 | [`frontend/`](frontend/README.md) | site em **Next.js (React) + TypeScript + Tailwind**: Home da Clarice, vitrine, página da peça, sacola com reserva de 15 minutos, checkout e Pix simulado |
 | [`backend/`](backend/README.md) | **catálogo** simulado com json-server e **serviço de contas** de verdade (cadastro, login e sessão com Argon2id, JWT e cookie httpOnly) |
 
-## Como rodar
+## Como rodar o protótipo
+
+As instruções abaixo valem para o protótipo deste repositório. Para a versão definitiva, siga o
+[README do Desa-Pego](https://github.com/mariaclarapma/Desa-Pego#como-rodar-localmente).
 
 Pré-requisito: **Node.js 22.13 ou mais novo** (`node -v` para conferir).
 
@@ -66,6 +79,11 @@ Detalhes em [`frontend/README.md`](frontend/README.md#acessibilidade).
    - `/entregar`: roda testes, lint e build e envia as alterações para o GitHub.
 
 ## Relação com o documento de arquitetura
+
+A tabela compara o documento com o **protótipo deste repositório**. A versão definitiva já tem
+contas em NestJS com PostgreSQL, fotos no Supabase Storage e simulador de ganhos; o que nela está
+implementado e o que ficou só previsto está no
+[README do Desa-Pego](https://github.com/mariaclarapma/Desa-Pego#tecnologias).
 
 | Documento | Neste repositório |
 | --- | --- |
