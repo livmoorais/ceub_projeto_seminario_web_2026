@@ -62,7 +62,7 @@ export function ProductCard({
             {peca.titulo}
           </Link>
         </h3>
-        <div className="mt-2 flex items-center justify-between gap-2">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <p className="font-display text-xl leading-none font-semibold tracking-tight text-violeta sm:text-[1.4rem]">
             <span className="sr-only">Preço: </span>
             {formatarPreco(peca.precoCentavos)}

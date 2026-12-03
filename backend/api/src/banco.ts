@@ -3,8 +3,8 @@ import { dirname } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
 /**
- * Banco do serviço de contas. Em desenvolvimento é SQLite (nativo do Node, sem instalar nada);
- * no sistema final será o PostgreSQL. O SQL é o mesmo nos dois para estas tabelas.
+ * Banco da API. Em desenvolvimento é SQLite (nativo do Node, sem instalar nada); no sistema final
+ * será o PostgreSQL. As tabelas de contas ficam aqui; os outros módulos criam as suas a partir de `db`.
  */
 export interface UsuarioRegistro {
   id: string;
@@ -66,6 +66,8 @@ export function abrirBanco(arquivo: string) {
   };
 
   return {
+    /** Conexão direta, para os módulos criarem as próprias tabelas e consultas. */
+    db,
     /** Lança erro com code "ERR_SQLITE_ERROR" e mensagem UNIQUE se o e-mail já existir. */
     criarUsuario(u: Omit<UsuarioRegistro, "perfil" | "criado_em">) {
       q.inserirUsuario.run(u.id, u.nome, u.email, u.senha_hash, agora());

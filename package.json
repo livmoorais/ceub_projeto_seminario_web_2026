@@ -4,6 +4,7 @@
   "private": true,
   "description": "desaPego: documento de arquitetura e frontend do brechó online (Desenvolvimento Web, CEUB 2026)",
   "workspaces": [
+    "core",
     "frontend",
     "backend"
   ],
@@ -16,7 +17,7 @@
     "lint": "npm run lint -w frontend",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "build": "npm run build -w frontend",
-    "reset-contas": "npm run reset-contas -w backend"
+    "reset-api": "npm run reset-api -w backend"
   },
   "devDependencies": {
     "concurrently": "^10.0.7"

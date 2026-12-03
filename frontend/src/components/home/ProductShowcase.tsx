@@ -1,6 +1,6 @@
 import { ProductCard } from "@/components/catalogo/ProductCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { IconArrowRight } from "@/components/ui/icons";
+import { IconArrowRight, IconSparkle } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Sticker } from "@/components/ui/Sticker";
 import { catalogoUrl } from "@/lib/routes";
@@ -11,7 +11,7 @@ export function ProductShowcase({ pecas }: { pecas: PecaResumo[] }) {
     <section aria-labelledby="achadinhos-titulo" className="border-y-2 border-roxo bg-rosa-100/60 py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading id="achadinhos-titulo" eyebrow="acabou de chegar">
+          <SectionHeading id="achadinhos-titulo" eyebrow="acabou de chegar" icone={<IconSparkle size={12} />}>
             achadinhos pra
             <br className="hidden sm:block" /> chamar <span className="text-violeta italic">de seus</span>
           </SectionHeading>
@@ -30,7 +30,7 @@ export function ProductShowcase({ pecas }: { pecas: PecaResumo[] }) {
           </ul>
         ) : (
           <p className="mt-10 rounded-3xl border-2 border-dashed border-roxo/40 p-10 text-center font-hand text-2xl">
-            as peças estão chegando… volta daqui a pouquinho ♡
+            as peças estão chegando. volta daqui a pouco.
           </p>
         )}
 

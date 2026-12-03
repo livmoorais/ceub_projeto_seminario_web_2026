@@ -5,7 +5,7 @@ import { lerConfig } from "./config.js";
 const config = lerConfig();
 const banco = abrirBanco(config.arquivoBanco);
 const servidor = criarApp(banco, config).listen(config.porta, "127.0.0.1", () => {
-  console.log(`[contas] serviço de contas em http://localhost:${config.porta}/auth`);
+  console.log(`[api] API do desaPego em http://localhost:${config.porta} (contas, anúncios e configuração)`);
 });
 
 for (const sinal of ["SIGINT", "SIGTERM"] as const) {

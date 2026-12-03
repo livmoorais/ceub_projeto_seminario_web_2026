@@ -10,7 +10,6 @@ import type { PecaResumo } from "@/types/catalogo";
 const GARANTIAS = [
   { Icon: IconPix, texto: "pagamento via Pix" },
   { Icon: IconTag, texto: "cada peça é única" },
-  { Icon: IconHeart, texto: "de gente pra gente" },
 ];
 
 /**
@@ -132,7 +131,7 @@ export function HeroSection({ destaques }: { destaques: PecaResumo[] }) {
 
           <p className="mt-8 max-w-[30rem] text-lg leading-relaxed text-roxo-soft sm:text-xl">
             o que você não usa mais pode ser <strong className="font-semibold text-roxo">o novo favorito de alguém</strong>.
-            garimpa peças únicas ou anuncia as suas, tudo com pagamento via Pix.
+            compre peças únicas ou anuncie as suas, com pagamento via Pix.
           </p>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -164,7 +163,6 @@ export function HeroSection({ destaques }: { destaques: PecaResumo[] }) {
           />
           <div aria-hidden="true" className="bg-gingham absolute top-[30%] right-[16%] h-[34%] w-[30%] rotate-6 rounded-3xl opacity-80" />
           <IconSparkle aria-hidden="true" size={30} className="absolute top-[3%] left-[48%] text-magenta" />
-          <IconSparkle aria-hidden="true" size={18} className="absolute bottom-[34%] left-[3%] text-lilas" />
 
           <p className="sr-only">Achadinhos em destaque:</p>
           <ul>
@@ -177,9 +175,6 @@ export function HeroSection({ destaques }: { destaques: PecaResumo[] }) {
 
           <SeloGiratorio className="absolute top-[40%] left-[38%] z-10 size-24 sm:size-28" />
 
-          <Sticker tone="rosa" rotate={-7} className="absolute top-0 left-0 z-10 text-base sm:text-xl">
-            achadinhos do dia ♡
-          </Sticker>
         </div>
       </div>
     </section>

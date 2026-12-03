@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IconArrowUpRight } from "@/components/ui/icons";
-import { Sticker } from "@/components/ui/Sticker";
 import type { Garimpo } from "@/data/demo/catalogo";
 import { catalogoUrl } from "@/lib/routes";
 
@@ -68,11 +67,7 @@ export function EditorialSection({ garimpos }: { garimpos: Garimpo[] }) {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 border-b-2 border-roxo pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-violeta uppercase">
-              <span>edição de {mes}</span>
-              <span aria-hidden="true" className="h-px w-10 bg-current" />
-              <span>curadoria</span>
-            </p>
+            <p className="text-xs font-bold tracking-[0.2em] text-violeta uppercase">edição de {mes}</p>
             <h2
               id="garimpos-titulo"
               className="mt-4 font-display text-[3.2rem] leading-[0.88] font-medium tracking-[-0.05em] text-roxo [font-variation-settings:'SOFT'_100,'WONK'_1] sm:text-7xl lg:text-[6.5rem]"
@@ -82,20 +77,12 @@ export function EditorialSection({ garimpos }: { garimpos: Garimpo[] }) {
           </div>
           <div className="lg:col-span-4">
             <p className="text-lg leading-relaxed text-roxo-soft">
-              <strong className="font-semibold text-roxo">peças que merecem outro armário.</strong> a nossa seleção de
-              tendências pra você garimpar por cor, clima e estilo.
+              buscas prontas pra começar o garimpo: por cor, por estilo ou por tipo de peça.
             </p>
           </div>
         </div>
 
         <div className="relative mt-10">
-          <Sticker
-            tone="rosa"
-            rotate={-8}
-            className="absolute -top-5 left-3 z-10 text-xl sm:left-6 sm:text-2xl lg:-top-6"
-          >
-            um novo amor por aqui ♡
-          </Sticker>
           <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
             {garimpos.map((garimpo, i) => (
               <GarimpoCard key={garimpo.numero} garimpo={garimpo} indice={i} />

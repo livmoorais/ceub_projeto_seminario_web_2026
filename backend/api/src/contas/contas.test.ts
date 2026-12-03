@@ -1,8 +1,8 @@
 import request from "supertest";
 import { beforeEach, describe, expect, it } from "vitest";
-import { criarApp } from "./app.js";
-import { abrirBanco, type Banco } from "./banco.js";
-import type { Config } from "./config.js";
+import { criarApp } from "../app.js";
+import { abrirBanco, type Banco } from "../banco.js";
+import type { Config } from "../config.js";
 
 const config: Config = {
   porta: 0,
@@ -13,6 +13,10 @@ const config: Config = {
   cookieNome: "desapego_refresh",
   cookiePath: "/auth", // nos testes o cliente fala direto com o serviço (sem o proxy /api)
   cookieSeguro: false,
+  pastaFotos: "",
+  prefixoFotos: "/uploads",
+  fotoMaxBytes: 5 * 1024 * 1024,
+  arquivoConfiguracao: "",
 };
 
 const ANA = { nome: "Ana Souza", email: "Ana@Exemplo.com", senha: "garimpo123" };
@@ -24,7 +28,7 @@ let app: ReturnType<typeof criarApp>;
 beforeEach(() => {
   banco = abrirBanco(":memory:");
   relogio = Date.now();
-  app = criarApp(banco, config, () => relogio);
+  app = criarApp(banco, config, () => relogio, { configuracao: { obterTaxas: () => null, obterFaixaSugerida: () => null }, armazenamento: {} as never });
 });
 
 const cookieRefresh = (res: request.Response) =>

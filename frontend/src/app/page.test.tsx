@@ -15,7 +15,7 @@ describe("Home", () => {
       "garimpa do seu jeito",
       "achadinhos pra chamar de seus",
       "tem peça parada no armário? vira dinheiro.",
-      "moda que circula, gente que se encontra",
+      "comprar e vender sem complicação",
       "garimpos da semana",
     ]);
   });

@@ -20,7 +20,7 @@ const PASSOS = [
   {
     Icon: IconPix,
     titulo: "recebe quando vender",
-    texto: "a compra é paga via Pix e o valor entra na sua carteira, prontinho para o repasse.",
+    texto: "a compra é paga via Pix. o valor fica na sua carteira e é liberado quando quem comprou confirma que recebeu.",
   },
 ];
 
@@ -42,8 +42,8 @@ export function SellCtaSection() {
             <span className="text-rosa italic">vira dinheiro.</span>
           </SectionHeading>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-nevoa/80">
-            anunciar é simples e você vê quanto vai receber antes mesmo de publicar. a gente cuida da reserva e da
-            cobrança, você só separa a peça.
+            você vê quanto vai receber antes de publicar. a plataforma cuida da reserva e da cobrança; você separa
+            e envia a peça.
           </p>
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-3 lg:gap-5">
@@ -76,7 +76,6 @@ export function SellCtaSection() {
             <ButtonLink href={ROUTES.anunciar} variant="rosaSobreEscuro" size="lg">
               quero desapegar
             </ButtonLink>
-            <span className="font-hand text-2xl text-rosa">é rapidinho, prometo ✦</span>
           </div>
         </div>
 
@@ -93,9 +92,6 @@ export function SellCtaSection() {
               />
             </div>
           </div>
-          <Sticker tone="nevoa" rotate={-6} className="absolute top-[18%] -left-1 max-w-[12rem] text-center sm:-left-4">
-            você vê quanto vai receber antes de publicar
-          </Sticker>
           <Sticker tone="pervinca" rotate={7} className="absolute -right-1 bottom-[12%] sm:-right-3">
             <IconSparkle size={14} /> vendeu, recebeu!
           </Sticker>

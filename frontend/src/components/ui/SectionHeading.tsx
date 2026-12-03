@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
 
-/** Título de seção editorial: sobretítulo pequeno + título grande em serifa. */
+/**
+ * Título de seção editorial: sobretítulo pequeno + título grande em serifa.
+ * O sobretítulo é só texto; `icone` existe para um ou outro destaque, não para todas as seções.
+ */
 export function SectionHeading({
   id,
   eyebrow,
+  icone,
   children,
   className = "",
   tom = "roxo",
 }: {
   id?: string;
   eyebrow?: ReactNode;
+  icone?: ReactNode;
   children: ReactNode;
   className?: string;
   tom?: "roxo" | "nevoa";
@@ -22,7 +27,7 @@ export function SectionHeading({
             tom === "roxo" ? "text-violeta" : "text-rosa"
           }`}
         >
-          <span aria-hidden="true" className="h-px w-8 bg-current" />
+          {icone ? <span aria-hidden="true">{icone}</span> : null}
           {eyebrow}
         </p>
       ) : null}

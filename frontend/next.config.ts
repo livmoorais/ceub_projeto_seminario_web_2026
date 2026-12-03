@@ -3,14 +3,19 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // o indicador do modo dev fica à direita para não cobrir a barra de acessibilidade
   devIndicators: { position: "bottom-right" },
-  // as chamadas passam por /api na mesma origem: assim o refresh token do serviço de contas
-  // fica num cookie httpOnly "first-party" e o navegador não bloqueia a chamada por CORS
+  // regras compartilhadas com o backend (cálculo do simulador, regras do anúncio), em TypeScript
+  transpilePackages: ["@desapego/core"],
+  // as chamadas passam por /api na mesma origem: assim o refresh token da API fica num cookie
+  // httpOnly "first-party" e o navegador não bloqueia a chamada por CORS
   async rewrites() {
-    const api = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
-    const contas = process.env.CONTAS_API_URL ?? "http://localhost:3002";
+    const catalogo = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
+    const api = process.env.DESAPEGO_API_URL ?? "http://localhost:3002";
     return [
-      { source: "/api/auth/:caminho*", destination: `${contas}/auth/:caminho*` },
-      { source: "/api/:caminho*", destination: `${api}/:caminho*` },
+      ...["auth", "anuncios", "uploads", "configuracao"].map((modulo) => ({
+        source: `/api/${modulo}/:caminho*`,
+        destination: `${api}/${modulo}/:caminho*`,
+      })),
+      { source: "/api/:caminho*", destination: `${catalogo}/:caminho*` },
     ];
   },
   images: {

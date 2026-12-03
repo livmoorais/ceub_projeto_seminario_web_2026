@@ -134,7 +134,7 @@ export default async function CatalogoPage({ searchParams }: { searchParams: Pro
           </ul>
         ) : (
           <p className="mt-6 rounded-3xl border-2 border-dashed border-roxo/40 p-10 text-center font-hand text-2xl">
-            nada por aqui com esses filtros… tenta outra combinação ♡
+            nada com esses filtros. tente outra combinação.
           </p>
         )}
       </div>

@@ -2,7 +2,6 @@ import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { CategorySection } from "@/components/home/CategorySection";
 import { EditorialSection } from "@/components/home/EditorialSection";
 import { HeroSection } from "@/components/home/HeroSection";
-import { MarqueeStrip } from "@/components/home/MarqueeStrip";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { SellCtaSection } from "@/components/home/SellCtaSection";
 // ⚠️ dados de demonstração até a API do catálogo (Módulo 03) existir
@@ -17,7 +16,6 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection destaques={destaques} />
-      <MarqueeStrip />
       <CategorySection categorias={CATEGORIAS} />
       <ProductShowcase pecas={achadinhos} />
       <SellCtaSection />

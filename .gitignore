@@ -24,8 +24,9 @@ yarn-error.log*
 # banco da API simulada (gerado a partir de db.seed.json)
 backend/db.json
 
-# banco do serviço de contas: tem hashes de senha e sessões, nunca vai para o Git
-backend/contas/dados/
+# dados locais da API: banco (hashes de senha, sessões), fotos enviadas e configuração da plataforma
+backend/api/dados/
+backend/api/configuracao.json
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm

@@ -81,7 +81,7 @@ export default function PedidoPage() {
 
       {pago ? (
         <p className="mt-5 text-lg text-roxo-soft">
-          obrigado, {pedido.comprador.nome.split(" ")[0]}! as peças agora são suas e quem vendeu já foi avisado pra enviar.
+          obrigado, {pedido.comprador.nome.split(" ")[0]}! o pagamento foi confirmado e quem vendeu vai preparar o envio.
         </p>
       ) : expirado ? (
         <p className="mt-5 text-lg text-roxo-soft">o prazo do Pix acabou e as peças voltaram pra vitrine.</p>

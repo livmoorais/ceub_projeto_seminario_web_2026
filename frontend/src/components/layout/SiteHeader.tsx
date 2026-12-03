@@ -13,7 +13,7 @@ import { SearchForm } from "./SearchForm";
 
 const AVISOS = [
   "pagamento via Pix",
-  "peça única, reservada pra você no checkout",
+  "peça única, reservada por 15 minutos na sacola",
   "veja quanto vai receber antes de anunciar",
   "compra e venda entre pessoas",
 ];

@@ -41,6 +41,11 @@ export function catalogoUrl(params: CatalogoParams = {}): string {
   return qs ? `${ROUTES.catalogo}?${qs}` : ROUTES.catalogo;
 }
 
+/** Edição de um anúncio do vendedor (Req. 004). */
+export function editarAnuncioUrl(id: string): string {
+  return `${ROUTES.meusAnuncios}/${encodeURIComponent(id)}`;
+}
+
 /** Acompanhamento do pedido e cobrança Pix (Req. 011). */
 export function pedidoUrl(id: string): string {
   return `/pedido/${encodeURIComponent(id)}`;

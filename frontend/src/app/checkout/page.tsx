@@ -97,7 +97,7 @@ export default function CheckoutPage() {
   return (
     <form onSubmit={finalizar} className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_340px] lg:px-8 lg:py-16">
       <div className="space-y-8">
-        <SectionHeading eyebrow="quase lá">fechar a compra</SectionHeading>
+        <SectionHeading>fechar a compra</SectionHeading>
 
         <fieldset className="space-y-3">
           <legend className="mb-3 text-xs font-bold tracking-[0.18em] text-violeta uppercase">1 · seus dados</legend>

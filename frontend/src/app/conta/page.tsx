@@ -1,32 +1,23 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { buttonClasses, ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { renovarSessao, sair } from "@/lib/api/contas";
+import { sair } from "@/lib/api/contas";
 import { catalogoUrl, ROUTES } from "@/lib/routes";
 import { useSessao } from "@/lib/sessao";
+import { useSessaoObrigatoria } from "@/lib/useSessaoObrigatoria";
 
 /** Área da conta. Sem sessão na memória, tenta recuperar pelo cookie; sem cookie válido, vai para o login. */
 export default function ContaPage() {
   const router = useRouter();
-  const sessao = useSessao((s) => s.sessao);
+  const { sessao, encerrando } = useSessaoObrigatoria();
   const definir = useSessao((s) => s.definir);
   const [saindo, setSaindo] = useState(false);
-  // tenta recuperar a sessão uma única vez ao abrir a página (e nunca depois de sair)
-  const jaTentou = useRef(false);
-
-  useEffect(() => {
-    if (sessao || jaTentou.current) return;
-    jaTentou.current = true;
-    renovarSessao()
-      .then(definir)
-      .catch(() => router.replace(ROUTES.entrar));
-  }, [sessao, definir, router]);
 
   async function encerrar() {
-    jaTentou.current = true;
+    encerrando();
     setSaindo(true);
     await sair().catch(() => undefined);
     definir(null);
@@ -61,7 +52,10 @@ export default function ContaPage() {
         </dl>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-          <ButtonLink href={catalogoUrl()} variant="violeta" size="lg">
+          <ButtonLink href={ROUTES.meusAnuncios} variant="violeta" size="lg">
+            meus anúncios
+          </ButtonLink>
+          <ButtonLink href={catalogoUrl()} variant="nevoa" size="lg">
             ir pra vitrine
           </ButtonLink>
           <button type="button" onClick={encerrar} disabled={saindo} className={buttonClasses("nevoa", "lg")}>

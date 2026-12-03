@@ -1,12 +1,11 @@
 import { randomUUID } from "node:crypto";
-import cookieParser from "cookie-parser";
-import express, { type NextFunction, type Request, type Response } from "express";
-import helmet from "helmet";
-import type { Banco, UsuarioRegistro } from "./banco.js";
-import type { Config } from "./config.js";
+import express, { type Response } from "express";
+import type { Banco, UsuarioRegistro } from "../banco.js";
+import type { Config } from "../config.js";
+import { lerUsuarioDoToken } from "./autenticacao.js";
 import { LimiteTentativas } from "./limite.js";
 import { conferirSenha, gerarHashSenha } from "./senhas.js";
-import { gerarTokenAcesso, gerarTokenRefresh, hashToken, lerTokenAcesso } from "./tokens.js";
+import { gerarTokenAcesso, gerarTokenRefresh, hashToken } from "./tokens.js";
 import { errosPorCampo, esquemaCadastro, esquemaLogin } from "./validacao.js";
 
 const MINUTO = 60_000;
@@ -16,21 +15,13 @@ const ERRO_CREDENCIAIS = "e-mail ou senha incorretos.";
 const publico = (u: UsuarioRegistro) => ({ id: u.id, nome: u.nome, email: u.email });
 
 /**
- * Serviço de contas (Módulo 01, Req. 001). Rotas em /auth:
+ * Módulo de contas (Módulo 01, Req. 001). Rotas montadas em /auth:
  * POST /cadastro, POST /login, POST /refresh, POST /logout e GET /me.
  */
-export function criarApp(banco: Banco, config: Config, agora: () => number = Date.now) {
+export function rotasContas(banco: Banco, config: Config, agora: () => number) {
   // 5 erros em 15 min bloqueiam por 15 min (por e-mail e por IP); cadastro: 10 por hora por IP
   const falhasLogin = new LimiteTentativas(5, 15 * MINUTO, 15 * MINUTO, agora);
   const cadastros = new LimiteTentativas(10, 60 * MINUTO, 60 * MINUTO, agora);
-
-  const app = express();
-  app.disable("x-powered-by");
-  // o frontend (Next.js, na mesma máquina) repassa as chamadas: o IP real vem do X-Forwarded-For
-  app.set("trust proxy", "loopback");
-  app.use(helmet());
-  app.use(express.json({ limit: "10kb" }));
-  app.use(cookieParser());
 
   async function abrirSessao(res: Response, usuario: UsuarioRegistro) {
     const refresh = gerarTokenRefresh();
@@ -142,23 +133,10 @@ export function criarApp(banco: Banco, config: Config, agora: () => number = Dat
   });
 
   rotas.get("/me", async (req, res) => {
-    const [tipo, token] = (req.get("authorization") ?? "").split(" ");
-    const dados = tipo === "Bearer" && token ? await lerTokenAcesso(token, config.jwtSegredo) : null;
-    const usuario = dados ? banco.usuarioPorId(dados.sub) : undefined;
+    const usuario = await lerUsuarioDoToken(req, banco, config);
     if (!usuario) return res.status(401).json({ erro: "não autenticado." });
     res.json({ usuario: publico(usuario) });
   });
 
-  app.use("/auth", rotas);
-  app.use((_req, res) => {
-    res.status(404).json({ erro: "rota não encontrada." });
-  });
-  app.use((erro: unknown, _req: Request, res: Response, _next: NextFunction) => {
-    // JSON malformado vira 400; o resto é 500 sem expor detalhes internos
-    if ((erro as { type?: string }).type === "entity.parse.failed") return res.status(400).json({ erro: "JSON inválido." });
-    if ((erro as { type?: string }).type === "entity.too.large") return res.status(413).json({ erro: "requisição grande demais." });
-    console.error("[contas]", erro);
-    res.status(500).json({ erro: "erro interno. tente de novo." });
-  });
-  return app;
+  return rotas;
 }
